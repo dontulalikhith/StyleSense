@@ -414,9 +414,20 @@ function initCTAs() {
       .scrollIntoView({ behavior: 'smooth' })
   })
 
+  const demoModal = document.getElementById('demo-modal')
+  const closeDemo = document.getElementById('close-demo')
+
   document.getElementById('watch-demo').addEventListener('click', function () {
-    alert('Demo video would play here in a real implementation.')
+    if (demoModal) {
+      demoModal.classList.remove('hidden')
+    }
   })
+
+  if (closeDemo) {
+    closeDemo.addEventListener('click', function () {
+      demoModal.classList.add('hidden')
+    })
+  }
 
   document.getElementById('cta-nav').addEventListener('click', function () {
     document

@@ -528,6 +528,59 @@ const outfitTemplates = {
   },
 }
 
+// helper to return a static image url based on keywords and gender
+function generateImageUrl(query, gender) {
+  const text = (query || '').toLowerCase()
+  const sex = (gender || '').toLowerCase()
+
+  // hoodie/streetwear uses gender-specific photos
+  if (
+    text.includes('hoodie') ||
+    text.includes('jacket') ||
+    text.includes('street')
+  ) {
+    if (sex === 'female') {
+      return 'https://images.unsplash.com/photo-1530845642362-67cda05eaf5b?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&w=400'
+    } else {
+      return 'https://images.unsplash.com/photo-1568626447110-1996b26fd35a?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&w=400'
+    }
+  }
+
+  if (
+    text.includes('formal') ||
+    text.includes('tuxedo') ||
+    text.includes('gown')
+  ) {
+    return sex === 'female'
+      ? 'https://images.unsplash.com/photo-1520975912942-c8b78dc696bd?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&w=400'
+      : 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&w=400'
+  }
+
+  if (
+    text.includes('casual') ||
+    text.includes('polo') ||
+    text.includes('sneakers') ||
+    text.includes('jeans')
+  ) {
+    return sex === 'female'
+      ? 'https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&w=400'
+      : 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&w=400'
+  }
+
+  if (
+    text.includes('business') ||
+    text.includes('suit') ||
+    text.includes('blazer')
+  ) {
+    return sex === 'female'
+      ? 'https://images.unsplash.com/photo-1556905055-8f358a7a47b5?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&w=400'
+      : 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&w=400'
+  }
+
+  // fallback placeholder
+  return 'https://via.placeholder.com/400x300?text=Clothing'
+}
+
 function generateRecommendations(gender, style, season, colors) {
   const genderKey = gender.toLowerCase()
   const styleKey = style.toLowerCase()
@@ -559,8 +612,17 @@ function generateRecommendations(gender, style, season, colors) {
     combinations = [...outfitTemplates[genderKey][styleKey][seasonKey]]
   }
 
-  // Return up to 3 combinations
-  return combinations.slice(0, 3)
+  // map combos to include realistic images based on title keywords
+  combinations = combinations.map((combo) => {
+    const query = combo.title.split(' ').slice(0, 4).join(',')
+    return {
+      ...combo,
+      image: generateImageUrl(query, gender),
+    }
+  })
+
+  // Return up to 5 combinations (adjust as needed for more suggestions)
+  return combinations.slice(0, 5)
 }
 
 function performAnalysis(gender, style, season, colors) {

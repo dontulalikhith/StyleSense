@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base target="_self" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StyleAI - AI-Powered Personal Fashion Styling</title>
+    <meta
+      name="description"
+      content="StyleAI leverages Groq's LLaMA 3.3 70B AI model to provide comprehensive personal styling recommendations, skin tone analysis, and outfit suggestions."
+    />
+    <meta
+      name="keywords"
+      content="AI fashion, personal styling, skin tone analysis, outfit recommendations, Groq AI, fashion technology"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#7C3AED',
+              secondary: '#10B981',
+              accent: '#F59E0B',
+              dark: '#1F2937',
+              light: '#F9FAFB',
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.8s ease-in-out',
+              'slide-up': 'slideUp 0.6s ease-out',
+              'pulse-slow': 'pulse 3s infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideUp: {
+                '0%': { transform: 'translateY(20px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+            },
+          },
+        },
+      }
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bg-light text-dark min-h-screen">
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+      <nav class="container mx-auto px-4 py-4">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center space-x-2">
+            <div
+              class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center"
+            >
+              <i class="fas fa-tshirt text-white text-xl"></i>
+            </div>
+            <h1 class="text-2xl font-bold text-primary">
+              Style<span class="text-secondary">AI</span>
+            </h1>
+          </div>
+
+          <ul id="nav-list" class="hidden md:flex items-center space-x-8"></ul>
+
+          <div class="flex items-center space-x-4">
+            <button
+              id="mobile-menu-btn"
+              class="md:hidden text-gray-600 hover:text-primary"
+            >
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+            <button
+              id="cta-nav"
+              class="bg-primary text-white px-6 py-2 rounded-full font-medium hover:bg-purple-700 transition-colors"
+            >
+              Try Free Analysis
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t pt-4">
+          <ul id="mobile-nav-list" class="space-y-3"></ul>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white">
+      <div class="container mx-auto px-4 py-16 md:py-24">
+        <div class="max-w-4xl mx-auto text-center animate-fade-in">
+          <div
+            class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6"
+          >
+            <span class="text-sm font-medium">Powered by</span>
+            <span class="font-bold">Groq LLaMA 3.3 70B</span>
+            <i class="fas fa-bolt text-accent"></i>
+          </div>
+
+          <h2 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+            Intelligent Fashion Styling
+            <span class="block text-accent">Powered by AI</span>
+          </h2>
+
+          <p class="text-xl md:text-2xl text-white/90 mb-10 max-w-3xl mx-auto">
+            Get comprehensive personal styling recommendations with skin tone
+            analysis, outfit suggestions, and curated shopping links using
+            advanced AI technology.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+            <button
+              id="hero-cta"
+              class="bg-white text-primary px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition-colors shadow-lg"
+            >
+              <i class="fas fa-camera mr-2"></i> Start Free Analysis
+            </button>
+            <button
+              id="watch-demo"
+              class="bg-transparent border-2 border-white/30 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white/10 transition-colors"
+            >
+              <i class="fas fa-play-circle mr-2"></i> Watch Demo
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
+            <div class="text-center">
+              <div class="text-3xl font-bold mb-2">AI</div>
+              <div class="text-sm opacity-80">Powered Analysis</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold mb-2">98%</div>
+              <div class="text-sm opacity-80">Accuracy Rate</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold mb-2">2s</div>
+              <div class="text-sm opacity-80">Fast Response</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold mb-2">10K+</div>
+              <div class="text-sm opacity-80">Styles Analyzed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 md:py-24 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h3 class="text-3xl md:text-4xl font-bold mb-6">
+            How StyleAI Transforms Your Fashion Experience
+          </h3>
+          <p class="text-gray-600 text-lg">
+            Leveraging Groq's advanced language model, StyleAI provides
+            intelligent styling insights tailored to your unique profile and
+            preferences.
+          </p>
+        </div>
+
+        <div
+          id="features-grid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        ></div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-16 md:py-24 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h3 class="text-3xl md:text-4xl font-bold mb-6">
+            Simple 3-Step Process
+          </h3>
+          <p class="text-gray-600 text-lg">
+            Get personalized fashion recommendations in minutes with our
+            AI-powered platform
+          </p>
+        </div>
+
+        <div
+          id="steps-container"
+          class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto"
+        ></div>
+      </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="py-16 md:py-24 bg-white">
+      <div class="container mx-auto px-4">
+        <div
+          class="max-w-4xl mx-auto bg-gradient-to-r from-primary/5 to-secondary/5 rounded-2xl p-8 md:p-12 shadow-lg"
+        >
+          <div class="text-center mb-10">
+            <h3 class="text-3xl md:text-4xl font-bold mb-6">
+              Try StyleAI Free Analysis
+            </h3>
+            <p class="text-gray-600 text-lg">
+              Upload your photo and get instant AI-powered styling
+              recommendations
+            </p>
+          </div>
+
+          <div
+            class="upload-area rounded-xl p-8 text-center cursor-pointer mb-8"
+            id="upload-area"
+          >
+            <div
+              class="w-20 h-20 rounded-full bg-primary/10 mx-auto mb-6 flex items-center justify-center"
+            >
+              <i class="fas fa-cloud-upload-alt text-primary text-3xl"></i>
+            </div>
+            <h4 class="text-xl font-semibold mb-3">Upload Your Photo</h4>
+            <p class="text-gray-600 mb-4">
+              Drag & drop or click to upload your image
+            </p>
+            <p class="text-sm text-gray-500">Supports JPG, PNG up to 10MB</p>
+            <input
+              type="file"
+              id="photo-upload"
+              class="hidden"
+              accept="image/*"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-xl border">
+              <h5 class="font-semibold mb-3 flex items-center">
+                <i class="fas fa-user-circle text-primary mr-2"></i> Personal
+                Details
+              </h5>
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1"
+                    >Gender</label
+                  >
+                  <select
+                    id="gender-select"
+                    class="w-full p-3 border rounded-lg"
+                  >
+                    <option value="">Select gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="non-binary">Non-binary</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1"
+                    >Style Preference</label
+                  >
+                  <select
+                    id="style-select"
+                    class="w-full p-3 border rounded-lg"
+                  >
+                    <option value="">Select style</option>
+                    <option value="casual">Casual</option>
+                    <option value="business">Business</option>
+                    <option value="formal">Formal</option>
+                    <option value="streetwear">Streetwear</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border">
+              <h5 class="font-semibold mb-3 flex items-center">
+                <i class="fas fa-palette text-secondary mr-2"></i> Color
+                Preferences
+              </h5>
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1"
+                    >Favorite Colors</label
+                  >
+                  <div id="color-options" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1"
+                    >Season</label
+                  >
+                  <div id="season-options" class="flex flex-wrap gap-2"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            id="analyze-btn"
+            class="w-full bg-primary text-white py-4 rounded-xl text-lg font-semibold hover:bg-purple-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            disabled
+          >
+            <i class="fas fa-magic mr-2"></i> Analyze with AI
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section
+      id="results-section"
+      class="py-16 md:py-24 bg-white results-section"
+    >
+      <div class="container mx-auto px-4">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h3 class="text-3xl md:text-4xl font-bold mb-6">
+            Your AI-Powered Recommendations
+          </h3>
+          <p class="text-gray-600 text-lg">
+            Based on your preferences and photo analysis, here are your
+            personalized outfit suggestions
+          </p>
+        </div>
+
+        <div
+          id="results-grid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto"
+        ></div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 md:py-24 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h3 class="text-3xl md:text-4xl font-bold mb-6">
+            What Our Users Say
+          </h3>
+          <p class="text-gray-600 text-lg">
+            Join thousands of users who transformed their style with AI-powered
+            recommendations
+          </p>
+        </div>
+
+        <div
+          id="testimonials-container"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        ></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+          <div>
+            <div class="flex items-center space-x-2 mb-6">
+              <div
+                class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center"
+              >
+                <i class="fas fa-tshirt text-white text-xl"></i>
+              </div>
+              <h2 class="text-2xl font-bold">
+                Style<span class="text-secondary">AI</span>
+              </h2>
+            </div>
+            <p class="text-gray-400 mb-6">
+              Intelligent fashion styling platform powered by Groq's LLaMA 3.3
+              70B AI model.
+            </p>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors"
+              >
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors"
+              >
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors"
+              >
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-lg font-semibold mb-6">Platform</h4>
+            <ul id="platform-links" class="space-y-3"></ul>
+          </div>
+
+          <div>
+            <h4 class="text-lg font-semibold mb-6">Resources</h4>
+            <ul id="resource-links" class="space-y-3"></ul>
+          </div>
+
+          <div>
+            <h4 class="text-lg font-semibold mb-6">Contact</h4>
+            <ul class="space-y-4">
+              <li class="flex items-start">
+                <i class="fas fa-envelope text-secondary mt-1 mr-3"></i>
+                <span>support@styleai.com</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-phone text-secondary mt-1 mr-3"></i>
+                <span>+1 (555) 123-4567</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-map-marker-alt text-secondary mt-1 mr-3"></i>
+                <span>San Francisco, CA</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-8 border-t border-gray-800 text-center text-gray-400">
+          <p>
+            &copy; 2023 StyleAI. All rights reserved. Powered by Groq AI
+            Technology.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
